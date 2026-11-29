@@ -1,8 +1,0 @@
-﻿myenv/
-.idea/
-__pycache__/
-*.pyc
-*.pyo
-*.log
-db.sqlite3
-.env
