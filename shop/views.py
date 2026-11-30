@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
-from .forms import RegistrationForm
-
+from .forms import RegistrationForm, AdForm
+from .models import Ad
 
 # --- Ваши существующие представления ---
 
@@ -21,9 +21,15 @@ def contact(request):
 
 
 def create_ad(request):
-    # Отображает ваш create.html
-    # Если у вас там есть форма, логику POST-запроса мы добавим позже
-    return render(request, 'shop/create.html')
+    if request.method == 'POST':
+        form = AdForm(request.POST, request.FILES)
+        if form.is_valid():
+            ad = form.save(commit=False)
+            ad.save()
+            return redirect('home')
+    else:
+        form = AdForm()
+    return render(request, 'shop/create_ad.html', {'form': form})
 
 
 def success(request):
@@ -46,3 +52,13 @@ def register(request):
 
     # Отправляем форму в шаблон register.html (не забудьте его создать!)
     return render(request, 'shop/register.html', {'form': form})
+
+def approve_ad(request):
+    ads = Ad.objects.filter(is_approved=False)
+    if request.method == 'POST':
+        for ad in ads:
+            if str(ad.id) in request.POST:
+                ad.is_approved = True
+                ad.save()
+        return redirect('home')
+    return render(request, 'shop/approve_ad.html', {'ads': ads})

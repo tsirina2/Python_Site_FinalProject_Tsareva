@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Clothes Shop{% endblock %}</title>
+</head>
+<body>
+    <nav style="margin-bottom: 20px;">
+        <a href="{% url 'home' %}">Home</a> |
+        <a href="{% url 'create_ad' %}">Create</a> |
+        <a href="{% url 'approve_ad' %}">Approve</a>
+    </nav>
+
+    {% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Ad</title>
+</head>
+<body>
+    <nav style="margin-bottom: 20px;">
+        <a href="{% url 'home' %}">Home</a> |
+        <a href="{% url 'create_ad' %}">Create</a> |
+        <a href="{% url 'approve_ad' %}">Approve</a>
+    </nav>
+
+    <h1>Create Ad</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
