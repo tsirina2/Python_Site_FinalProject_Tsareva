@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ ad.title }}</title>
+</head>
+<body>
+
+    <a href="{% url 'home' %}">← Back to Home</a>
+
+    <h1>{{ ad.title }}</h1>
+
+    {% if ad.image %}
+        <img src="{{ ad.image.url }}" alt="{{ ad.title }}" width="400">
+    {% endif %}
+
+    <p><strong>Description:</strong> {{ ad.description }}</p>
+
+    <p>📍 <strong>Location:</strong> {{ ad.location }}</p>
+
+    <p>💰 <strong>Price:</strong> ${{ ad.price }}</p>
+
+    <!-- New Contact Info Field -->
+    {% if show_contacts %}
+        <p>📞 <strong>Contact Info:</strong> {{ ad.contact_info }}</p>
+    {% else %}
+        <p>📞 <strong>Contact Info:</strong> <a href="{% url 'login' %}">Login</a> to see contact details.</p>
+    {% endif %}
+
+    <!-- New Categories Field -->
+    <p>🏷️ <strong>Categories:</strong>
+        {% for cat in ad.categories.all %}
+            {{ cat.name }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            None
+        {% endfor %}
+    </p>
+
+    <hr>
+
+    <!-- Edit/Delete buttons for the owner -->
+    {% if ad.user == request.user %}
+        <a href="{% url 'ad_edit' ad.id %}">✏️ Edit</a> |
+        <a href="{% url 'ad_delete' ad.id %}">🗑️ Delete</a>
+        <hr>
+    {% endif %}
+
+    <!-- Reviews Section -->
+    <h3>Reviews</h3>
+    {% for r in reviews %}
+        <div style="border: 1px solid #ddd; padding: 10px; margin-bottom: 10px;">
+            <strong>{{ r.author.username }}</strong> — {{ r.rating }}/5
+            <p>{{ r.text }}</p>
+            <small>{{ r.created_at }}</small>
+        </div>
+    {% empty %}
+        <p>No reviews yet. Be the first to review!</p>
+    {% endfor %}
+
+    <!-- Review Form -->
+    {% if user.is_authenticated %}
+        <h4>Leave a review:</h4>
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- This will show red errors if the form fails validation -->
+            {{ form.errors }}
+
+            {{ form.as_p }}
+            <button type="submit">Submit Review</button>
+        </form>
+    {% else %}
+        <p><a href="{% url 'login' %}">Login</a> to leave a review.</p>
+    {% endif %}
+
+</body>
+</html>

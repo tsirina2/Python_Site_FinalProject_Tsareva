@@ -12,7 +12,9 @@ urlpatterns = [
     path('logout/', auth_views.LogoutView.as_view(next_page='home'), name='logout'),
     path('create/', views.create_ad, name='create_ad'),
     path('approve/', views.approve_ad, name='approve_ad'),
-    # Keep your other paths (about, contact, create)
+    path('ad/<int:pk>/', views.ad_detail, name='ad_detail'),# Keep your other paths (about, contact, create)
+    path('ad/<int:pk>/edit/', views.ad_edit, name='ad_edit'),
+    path('ad/<int:pk>/delete/', views.ad_delete, name='ad_delete'),
     # ...
 ]
 from django.conf import settings

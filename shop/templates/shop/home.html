@@ -1,17 +1,56 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>{{ title }}</title>
+    <meta charset="UTF-8">
+    <title>Clothes Shop</title>
 </head>
 <body>
-    <h1>{{ heading }}</h1>
-    <p>{{ content }}</p>
 
-    <!-- Authentication block goes here, inside the body -->
+    <h1>Clothes Shop</h1>
+
+    <!-- Authentication block -->
     {% if user.is_authenticated %}
         <p>Привет, {{ user.username }}! | <a href="{% url 'logout' %}">Выйти</a></p>
+        <p><a href="{% url 'create_ad' %}">+ Добавить объявление (Create Ad)</a></p>
     {% else %}
         <p><a href="{% url 'login' %}">Войти</a> | <a href="{% url 'register' %}">Регистрация</a></p>
     {% endif %}
 
+    <hr>
+
+    <!-- Filter form -->
+    <form method="get">
+        <input name="q" value="{{ q }}" placeholder="Поиск по названию/описанию">
+        <input name="location" value="{{ location }}" placeholder="Местоположение">
+        <input name="min_price" value="{{ min_price }}" placeholder="Цена от">
+        <input name="max_price" value="{{ max_price }}" placeholder="Цена до">
+        <button type="submit">Искать</button>
+        <a href="{% url 'home' %}">Сбросить</a>
+    </form>
+
+    <hr>
+
+    <!-- Ad list -->
+    {% for ad in ads %}
+        <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+            <h3>
+                <a href="{% url 'ad_detail' ad.id %}">{{ ad.title }}</a>
+            </h3>
+            <p>{{ ad.description|truncatewords:15 }}</p>
+            <p>📍 {{ ad.location }} — 💰 {{ ad.price }}</p>
+
+            <!-- Edit/Delete buttons (only visible to the owner of the ad) -->
+            {% if ad.user == request.user %}
+                <p>
+                    <a href="{% url 'ad_edit' ad.id %}">✏️ Edit</a> |
+                    <a href="{% url 'ad_delete' ad.id %}">🗑️ Delete</a>
+                </p>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>Объявлений не найдено.</p>
+    {% endfor %}
+
 </body>
+</html>
+

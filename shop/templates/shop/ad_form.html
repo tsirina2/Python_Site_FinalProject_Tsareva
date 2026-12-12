@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <a href="{% url 'home' %}">← Back to Catalog</a>
+
+    <h1>{{ ad.title }}</h1>
+    {% if ad.image %}<img src="{{ ad.image.url }}" width="400">{% endif %}
+    <p>{{ ad.description }}</p>
+    <p>📍 {{ ad.location }} — 💰 {{ ad.price }}</p>
+
+    <!-- Edit/Delete buttons for owner -->
+    {% if ad.user == request.user %}
+        <hr>
+        <a href="{% url 'ad_edit' ad.id %}">✏️ Edit</a> |
+        <a href="{% url 'ad_delete' ad.id %}">🗑️ Delete</a>
+        <hr>
+    {% endif %}
+
+    <!-- Reviews Section -->
+    <h3>Reviews</h3>
+    {% for r in reviews %}
+        <div>
+            <strong>{{ r.author.username }}</strong> — {{ r.rating }}/5
+            <p>{{ r.text }}</p>
+        </div>
+    {% empty %}
+        <p>No reviews yet.</p>
+    {% endfor %}
+
+    {% if user.is_authenticated %}
+        <h4>Leave a review:</h4>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Submit Review</button>
+        </form>
+    {% else %}
+        <p><a href="{% url 'login' %}">Login</a> to leave a review.</p>
+    {% endif %}
+</body>
+</html>

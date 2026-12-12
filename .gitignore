@@ -1,8 +1,15 @@
-﻿myenv/
-.idea/
+﻿# Python
 __pycache__/
 *.pyc
 *.pyo
 *.log
-db.sqlite3
+
+# Environments
 .env
+myenv/
+
+# PyCharm
+.idea/
+
+# Database
+db.sqlite3
