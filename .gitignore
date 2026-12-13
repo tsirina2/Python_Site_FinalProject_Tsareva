@@ -13,3 +13,5 @@ myenv/
 
 # Database
 db.sqlite3
+
+venv/
